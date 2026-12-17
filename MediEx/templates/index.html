@@ -12,6 +12,7 @@
       <div class="brand"><span class="logo" aria-hidden="true">+</span> MediExpert</div>
       <nav>
         <a href="#checker">Checker</a>
+        <a href="#knowledge">Knowledge Search</a>
         <a href="#how">How it works</a>
         <a href="#about">About</a>
       </nav>
@@ -71,6 +72,43 @@
           <div id="follow" class="chips"></div>
         </div>
       </section>
+    </section>
+
+    <section id="knowledge" class="card section">
+      <h2>Disease Knowledge Search</h2>
+
+      <p class="hint">
+        Search by disease name to view its concerning queries/corresponding symptoms
+        from the MediEx medical knowledge base.
+      </p>
+
+      <form id="knowledge-search-form">
+        <label for="knowledge-query">Enter a disease for it's symptoms</label>
+
+        <div class="knowledge-search-row">
+          <input
+            type="search"
+            id="knowledge-query"
+            placeholder="Enter disease name, e.g. URTI"
+            minlength="2"
+            maxlength="100"
+            required
+          >
+
+          <button type="submit" class="btn primary">
+            Search
+          </button>
+        </div>
+      </form>
+
+      <p id="knowledge-status" class="hint" role="status"></p>
+
+      <div id="knowledge-results"></div>
+
+      <p class="hint">
+        Educational information only. Search results are not a
+        medical diagnosis or a substitute for professional care.
+      </p>
     </section>
 
     <section id="how" class="card section">
