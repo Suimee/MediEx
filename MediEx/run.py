@@ -16,7 +16,7 @@ STATIC = os.path.join(HERE, "static")
 
 # Injected in this order, only if the file exists.
 CSS_FILES = ["theme.css"]
-JS_FILES = ["extras.js", "bodymap.js", "nlp.js"]
+JS_FILES = ["extras.js", "bodymap.js", "nlp.js", "knowledge.js"]
 
 
 def _ver(name):

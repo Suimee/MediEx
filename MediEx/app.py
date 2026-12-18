@@ -69,6 +69,70 @@ def api_history():
     return jsonify(history=[{"id": k, "label": v[0]} for k, v in xs.HISTORY_RULES.items()])
 
 
+
+@app.get("/api/knowledge/search")
+def api_knowledge_search():
+    err = need_system()
+    if err:
+        return err
+
+    query = request.args.get("q", "").strip()
+
+    if len(query) < 2:
+        return jsonify(error="Enter at least 2 characters."), 400
+
+    if len(query) > 100:
+        return jsonify(error="Search query is too long."), 400
+
+    # Search ONLY disease names
+    terms = query.casefold().split()
+    results = []
+
+    diseases = sorted(
+        es.rules.keys(),
+        key=lambda d: str(d).casefold()
+    )
+
+    for disease in diseases:
+        disease_name = str(disease).replace("_", " ")
+        disease_lower = disease_name.casefold()
+
+        # Every search word must appear in the disease name
+        if not all(term in disease_lower for term in terms):
+            continue
+
+        # Get symptoms belonging to this disease
+        symptoms = [
+            str(symptom).replace("_", " ")
+            for symptom in es.rules.get(disease, {})
+        ]
+
+        results.append({
+            "disease": disease_name,
+            "symptoms": symptoms
+        })
+
+    return jsonify({
+        "query": query,
+        "count": len(results),
+        "results": results[:20]
+    })
+
+
+def knowledge_search_text(value):
+    """Convert knowledge-base values into searchable text."""
+    if value is None:
+        return ""
+
+    if isinstance(value, dict):
+        return " ".join(knowledge_search_text(v) for v in value.values())
+
+    if isinstance(value, (list, tuple, set)):
+        return " ".join(knowledge_search_text(v) for v in value)
+
+    return str(value)
+
+
 @app.post("/api/diagnose")
 def api_diagnose():
     err = need_system()
